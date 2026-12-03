@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T07:24:29.423334+00:00",
+  "generated": "2026-12-03T07:45:04.566389+00:00",
   "campaign": {
     "phase": "RESEARCH COMPLETE/STOPPED — implementation running in the GPT 5.6 Sol thread (Omarchy PC)",
     "note": "Mode change 2026-09-25: this (Fable) thread now ONLY finds and validates eligible issues, appending per-issue minimal-fix guidance to a handoff prompt; PR implementation moves to a separate GPT 5.6 Sol (high reasoning) thread on user signal. Career gate unchanged (High/VH only, plus explicit user exceptions). Counts truthful."
@@ -20,16 +20,16 @@
     "merged": 4,
     "landed_other": 2,
     "active_work": 0,
-    "last_refresh": "2026-12-03T07:24:29.423334+00:00",
+    "last_refresh": "2026-12-03T07:45:04.566389+00:00",
     "excluded_prior_repos": 26,
     "pr_qualified": 49,
     "monitored_open_prs": 53,
     "monitored_drafts": 1,
     "monitored_recent_landed": 82,
     "monitored_recent_closed_unmerged": 4,
-    "author_action_items": 1,
+    "author_action_items": 0,
     "monitored_personal_project_landings": 73,
-    "campaign_closed_unmerged": 1,
+    "campaign_closed_unmerged": 2,
     "deferred_closed_review_findings": 1,
     "maintenance_excluded_repositories": [
       "pingdotgg/t3code"
@@ -37,8 +37,8 @@
     "maintenance_scope_blockers": 1,
     "monitored_external_oss_landings": 9,
     "historical_verification_gaps": 1,
-    "maintenance_status": "awaiting-human-review",
-    "last_successful_maintenance": "2026-11-16T07:14:01.214395+00:00"
+    "maintenance_status": "done",
+    "last_successful_maintenance": "2026-12-03T07:45:04.566389+00:00"
   },
   "repos": [
     {
@@ -1654,7 +1654,8 @@
       "pr_state": "open",
       "head": "d87f1b029ee9c07c769955f6ff7d28cd5aeccdc6",
       "last_maintained": "2026-12-03T07:24:29.423334+00:00",
-      "validation": "Sixteen cases fail on exact upstream; all 46 affected CPU tests, changed-file hooks and whitespace pass; existing DCO trailers verified."
+      "validation": "Sixteen cases fail on exact upstream; all 46 affected CPU tests, changed-file hooks and whitespace pass; existing DCO trailers verified.",
+      "workflow_note": "Base-owned labeler and Secrets detector report startup_failure, zero jobs, no diagnostics. Test CI needs maintainer authorization."
     },
     {
       "company": "NVIDIA",
@@ -1906,10 +1907,13 @@
       "platform_plan": "Mac ARM64 / Linux CPU: DS_ACCELERATOR=cpu, single rank gloo. deepspeed.initialize(model=tiny 2-layer MLP, config={'train_micro_batch_size_per_gpu':1, 'bf16':{'enabled':true}, 'zero_optimization':{'stage':0}, optimizer adamw}) -> engine.save_checkpoint('/tmp/ck') writes bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt; python deepspeed/utils/zero_to_fp32.py /tmp/ck /tmp/out reproduces the ValueError on HEAD. After fix, assert returned fp32 state_dict allclose to the model's fp32 master weights. Fully CPU.",
       "pr_url": "https://github.com/deepspeedai/DeepSpeed/pull/8681",
       "pr_raised_at": "2026-09-27T11:41:41+00:00",
-      "outcome": "PR #8681 open ready at independently approved DCO-signed commit 5a2b322; the parser recognizes the existing BF16 stage-0 signature and reuses ZeRO-1 reconstruction while preserving explicit ZeRO precedence and foreign-layout errors. The base regression fails with the reported ValueError, the two-shard CPU conversion recovers exact FP32 tensors, 5 adjacent tests pass/1 distributed test skips, and all changed-file pre-commit checks pass.",
-      "maintenance_status": "awaiting-human-review",
-      "last_maintained": "2026-12-03T07:24:29.423334+00:00",
-      "maintenance": "December 3: current-upstream conflict resolved locally; behavioral base regression fails, 16 checkpoint tests pass/7 hardware-dependent skips and changed-file hooks pass. Publication is held by current upstream AGENTS.md: the submitting human must review every changed line and run relevant tests before DCO signoff. Exact patch, PR body, checklist and guarded test command are prepared. No new DeepSpeed commit or push."
+      "outcome": "December 3: integrated upstream 83df08a57ece in verified head 998f44c2520b3bfae9d1c66e934bc146a87b5e8a. BF16 two-shard conversion regression fails on exact upstream; 16 checkpoint tests pass with 7 hardware-dependent skips. All changed-file hooks pass. The submitting human reviewed the exact patch/PR text, ran relevant tests and approved publication; the committed tree and published disclosure match the reviewed manifest. Intended fork/branch/head is OPEN and MERGEABLE. Test CI needs maintainer authorization; the base-owned Modal preview startup failed with zero jobs and no diagnostics. No paid execution or bypass requested.",
+      "maintenance_status": "awaiting-maintainer-ci",
+      "last_maintained": "2026-12-03T07:45:04.566389+00:00",
+      "maintenance": "December 3: integrated upstream 83df08a57ece in verified head 998f44c2520b3bfae9d1c66e934bc146a87b5e8a. BF16 two-shard conversion regression fails on exact upstream; 16 checkpoint tests pass with 7 hardware-dependent skips. All changed-file hooks pass. The submitting human reviewed the exact patch/PR text, ran relevant tests and approved publication; the committed tree and published disclosure match the reviewed manifest. Intended fork/branch/head is OPEN and MERGEABLE. Test CI needs maintainer authorization; the base-owned Modal preview startup failed with zero jobs and no diagnostics. No paid execution or bypass requested.",
+      "pr_state": "open",
+      "head": "998f44c2520b3bfae9d1c66e934bc146a87b5e8a",
+      "validation": "BF16 two-shard conversion regression fails on exact upstream; 16 checkpoint tests pass with 7 hardware-dependent skips. All changed-file hooks pass. The submitting human reviewed the exact patch/PR text, ran relevant tests and approved publication; the committed tree and published disclosure match the reviewed manifest."
     },
     {
       "company": "Microsoft AI / DeepSpeed (LF)",
@@ -4747,6 +4751,25 @@
       "maintenance_id": "daily-pr-maintenance-20261203",
       "repo": "microsoft/onnxruntime",
       "text": "Historical verified landing retained; fresh authenticated repository/PR lookup returns404. No state inference or source change."
+    },
+    {
+      "ts": "2026-12-03T07:45:04.566389+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "deepspeedai/DeepSpeed",
+      "text": "December 3: integrated upstream 83df08a57ece in verified head 998f44c2520b3bfae9d1c66e934bc146a87b5e8a. BF16 two-shard conversion regression fails on exact upstream; 16 checkpoint tests pass with 7 hardware-dependent skips. All changed-file hooks pass. The submitting human reviewed the exact patch/PR text, ran relevant tests and approved publication; the committed tree and published disclosure match the reviewed manifest. Intended fork/branch/head is OPEN and MERGEABLE. Test CI needs maintainer authorization; the base-owned Modal preview startup failed with zero jobs and no diagnostics. No paid execution or bypass requested.",
+      "pr": "https://github.com/deepspeedai/DeepSpeed/pull/8681"
+    },
+    {
+      "ts": "2026-12-03T07:45:04.566389+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "NVIDIA-NeMo/Speech",
+      "text": "No test/scan jobs ran in the two base-owned startup failures; cause is unavailable via API. No contributor workflow change, rerun or approval bypass."
+    },
+    {
+      "ts": "2026-12-03T07:45:04.566389+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "maintenance",
+      "text": "Sweep finalized after six verified conflict pushes; zero remaining author-side items. 53 open (one draft),82 known landed,4 closed unmerged. One historical ONNX access gap remains. Removed the disposable32.00 GB workspace and generated checkout caches; primary source/evidence preserved."
     }
   ],
   "companies": [

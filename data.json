@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T07:14:01.214395+00:00",
+  "generated": "2026-12-03T07:24:29.423334+00:00",
   "campaign": {
     "phase": "RESEARCH COMPLETE/STOPPED — implementation running in the GPT 5.6 Sol thread (Omarchy PC)",
     "note": "Mode change 2026-09-25: this (Fable) thread now ONLY finds and validates eligible issues, appending per-issue minimal-fix guidance to a handoff prompt; PR implementation moves to a separate GPT 5.6 Sol (high reasoning) thread on user signal. Career gate unchanged (High/VH only, plus explicit user exceptions). Counts truthful."
@@ -20,14 +20,14 @@
     "merged": 4,
     "landed_other": 2,
     "active_work": 0,
-    "last_refresh": "2026-11-16T07:14:01.214395+00:00",
+    "last_refresh": "2026-12-03T07:24:29.423334+00:00",
     "excluded_prior_repos": 26,
     "pr_qualified": 49,
-    "monitored_open_prs": 57,
+    "monitored_open_prs": 53,
     "monitored_drafts": 1,
-    "monitored_recent_landed": 79,
-    "monitored_recent_closed_unmerged": 3,
-    "author_action_items": 0,
+    "monitored_recent_landed": 82,
+    "monitored_recent_closed_unmerged": 4,
+    "author_action_items": 1,
     "monitored_personal_project_landings": 73,
     "campaign_closed_unmerged": 1,
     "deferred_closed_review_findings": 1,
@@ -35,7 +35,10 @@
       "pingdotgg/t3code"
     ],
     "maintenance_scope_blockers": 1,
-    "monitored_external_oss_landings": 6
+    "monitored_external_oss_landings": 9,
+    "historical_verification_gaps": 1,
+    "maintenance_status": "awaiting-human-review",
+    "last_successful_maintenance": "2026-11-16T07:14:01.214395+00:00"
   },
   "repos": [
     {
@@ -1144,10 +1147,14 @@
       "platform_plan": "Mac ARM64 (or Linux CPU container), pure CPU: `python3.12 -m venv v && v/bin/pip install -e 'packages/markitdown[all]'`; add failing test fixture docx with a fldSimple MACROBUTTON and a fldChar/instrText MACROBUTTON, assert converted markdown contains the display text; `v/bin/pytest packages/markitdown/tests` for regressions. Failing conversion already demonstrated locally at HEAD on 2026-09-24.",
       "pr_url": "https://github.com/microsoft/markitdown/pull/2553",
       "pr_raised_at": "2026-09-24T19:14:07+00:00",
-      "outcome": "PR #2553 open (review passed: APPROVE, 16 adversarial checks + property test)",
+      "outcome": "December 3: integrated upstream 06dd724d5ea9 in verified head 6bffd0ad8e2fd11f67979833eed563025031752c. Field-text regression fails on exact upstream; all 111 DOCX tests, changed-file Black and whitespace pass; no upstream test assertion removed. Intended fork/branch/head is OPEN and MERGEABLE. Hosted workflows require maintainer authorization; no bypass or duplicate nudge.",
       "career_signal": "high",
       "career_signal_rationale": "Silent data-loss correctness fix in Microsoft's LLM document-ingestion tool: OOXML field semantics, minimal preprocessor design, adversarially reviewed regression tests — a defensible data-processing ownership story.",
-      "career_assessed_at": "2026-09-24T20:38:31+00:00"
+      "career_assessed_at": "2026-09-24T20:38:31+00:00",
+      "pr_state": "open",
+      "head": "6bffd0ad8e2fd11f67979833eed563025031752c",
+      "last_maintained": "2026-12-03T07:24:29.423334+00:00",
+      "validation": "Field-text regression fails on exact upstream; all 111 DOCX tests, changed-file Black and whitespace pass; no upstream test assertion removed."
     },
     {
       "company": "EleutherAI",
@@ -1158,17 +1165,23 @@
       "importance": "medium",
       "importance_rationale": "Silent misconfiguration: the docs say the TopK MoE router is unsupported for training ('only used for inference/eval'), yet training configs with moe_router_type='topk' are accepted without any error or warning — users can burn large training runs on a router path that has no load-balancing loss, getting degenerate expert routing with no signal that anything is wrong.",
       "difficulty": "low",
-      "status": "pr-open",
+      "status": "landed",
       "verified_at": "2026-09-24T18:35:00Z",
       "ownership_check": "Unassigned; 0 comments since filing (2025-08-11, ~13.5 months); no claims, no maintainer response.",
       "competing_prs": [],
       "platform_plan": "CPU-only (Mac ARM64 or Linux CPU container): the fix and test live entirely in pure-Python config parsing. Unit test via NeoXArgs.from_dict/from_ymls with moe_num_experts>1 and moe_router_type='topk', assert calculate_derived raises/warns; run `pytest tests/unit/test_arguments.py`. The repo already runs these arg tests CPU-only (tests/unit/test_eval_loss_logging.py explicitly notes 'Avoid hardware discovery in NeoXArgs.calculate_derived during CPU unit tests'). No GPU, no training run needed.",
       "pr_url": "https://github.com/EleutherAI/gpt-neox/pull/1437",
       "pr_raised_at": "2026-09-24T19:37:30+00:00",
-      "outcome": "PR #1437 open (review: APPROVE)",
+      "outcome": "December 3: GPT-NeoX #1437 landed through merged maintainer PR1481. Explicit maintainer cherry-pick statement, resolving merge 9890685994278fa1281a488b7245a4353381cab7 and Rohan-authored commit dc3577c6a409e8329c25d4580bd153c1d35ce987 verified.",
       "career_signal": "high",
       "career_signal_rationale": "Training-correctness guard in EleutherAI's LLM pretraining framework: caught MoE router misconfiguration that silently wastes training compute; shows understanding of MoE load-balancing internals.",
-      "career_assessed_at": "2026-09-24T20:38:31+00:00"
+      "career_assessed_at": "2026-09-24T20:38:31+00:00",
+      "pr_state": "closed",
+      "head": "181d69136d333e10dd5a5dd61e562f9d7f49e88e",
+      "landed_commit": "9890685994278fa1281a488b7245a4353381cab7",
+      "landed_via": "https://github.com/EleutherAI/gpt-neox/pull/1481",
+      "preserved_author_commit": "dc3577c6a409e8329c25d4580bd153c1d35ce987",
+      "last_maintained": "2026-12-03T07:24:29.423334+00:00"
     },
     {
       "company": "Block/Goose",
@@ -1179,7 +1192,7 @@
       "importance": "high",
       "importance_rationale": "The agent silently stops mid-task with no output, no log, and no retry whenever a provider returns a reasoning-only turn (no text, no tool call) - a real-world failure the reporter hit and reproduced; the sibling zero-content case (#10353) was considered worth fixing and this hole remains.",
       "difficulty": "medium",
-      "status": "pr-open",
+      "status": "merged",
       "verified_at": "2026-09-24T19:08:00Z",
       "ownership_check": "Unassigned (past maintainer assignments removed; board shows Assignees []). Reporter arohou explicitly declined 2026-09-16T17:42:59Z: 'I'm swamped so I'll have to just sit back and observe'. No other claim.",
       "competing_prs": [],
@@ -1189,11 +1202,13 @@
       "career_assessed_at": "2026-09-24T20:38:31+00:00",
       "pr_url": "https://github.com/aaif-goose/goose/pull/12499",
       "pr_raised_at": "2026-09-24T20:59:25+00:00",
-      "outcome": "November 16: safely integrated upstream bf6e1df335a3 in b48a81d4460bf2bba133fddb06b2221104984b61; retained shared upstream operations and unchanged bounded thinking recovery. GitHub confirms the intended branch/head is mergeable. Four recovery regressions fail behaviorally on exact upstream bf6e1df335a3 and pass with the preserved fix. All 170 state-machine tests, scoped all-target Clippy (rustls-tls,tree-sitter,scheduler,acp-http; -D warnings), cargo fmt and whitespace checks pass on Rust 1.99 / Protoc 31.1. Primary-agent review confirms the exact committed tree and both parents. Intended fork/branch/head, mergeability, PR body and concise validation reply read back. Full workspace and live-provider end-to-end tests not rerun. Hosted CI is complete on this exact head: 32 successful checks and 11 expected skips; required checks passed, including Rust/TLS builds and MCP conformance. No new reviews/comments or unresolved threads. Optional released ACP/Tool Shim comparison trace remains with the reporter. Disposable build image/toolchain/dependencies removed after verification, releasing 16.00 GB; both task mounts and own loop detached, unrelated loop preserved.",
-      "last_maintained": "2026-11-16T07:14:01.214395+00:00",
-      "head": "b48a81d4460bf2bba133fddb06b2221104984b61",
-      "pr_state": "open",
-      "validation": "Four recovery regressions fail behaviorally on exact upstream bf6e1df335a3 and pass with the preserved fix. All 170 state-machine tests, scoped all-target Clippy (rustls-tls,tree-sitter,scheduler,acp-http; -D warnings), cargo fmt and whitespace checks pass on Rust 1.99 / Protoc 31.1. Primary-agent review confirms the exact committed tree and both parents. Intended fork/branch/head, mergeability, PR body and concise validation reply read back. Full workspace and live-provider end-to-end tests not rerun. Hosted CI is complete on this exact head: 32 successful checks and 11 expected skips; required checks passed, including Rust/TLS builds and MCP conformance. No new reviews/comments or unresolved threads."
+      "outcome": "December 3 live readback: Goose #12499 merged on 2026-11-17T21:01:59Z at d8962e321eb00444d0cdfc5c73b242d05a25887c. Maintainer approval verified; no further author action.",
+      "last_maintained": "2026-12-03T07:24:29.423334+00:00",
+      "head": "15fe3cbf6e8d5bec46f518c412ee04381c6c304e",
+      "pr_state": "merged",
+      "validation": "Four recovery regressions fail behaviorally on exact upstream bf6e1df335a3 and pass with the preserved fix. All 170 state-machine tests, scoped all-target Clippy (rustls-tls,tree-sitter,scheduler,acp-http; -D warnings), cargo fmt and whitespace checks pass on Rust 1.99 / Protoc 31.1. Primary-agent review confirms the exact committed tree and both parents. Intended fork/branch/head, mergeability, PR body and concise validation reply read back. Full workspace and live-provider end-to-end tests not rerun. Hosted CI is complete on this exact head: 32 successful checks and 11 expected skips; required checks passed, including Rust/TLS builds and MCP conformance. No new reviews/comments or unresolved threads.",
+      "merged_at": "2026-11-17T21:01:59Z",
+      "merge_commit": "d8962e321eb00444d0cdfc5c73b242d05a25887c"
     },
     {
       "company": "Block/Goose",
@@ -1225,7 +1240,7 @@
       "importance": "medium",
       "importance_rationale": "Every built-in Z.AI GLM-5.3 user silently runs at server-default maximum reasoning (~105 vs ~3 overhead tokens per trivial request per Z.AI's own measurements), burning paid GLM Coding Plan quota across every request with no per-model or per-recipe control.",
       "difficulty": "medium",
-      "status": "pr-open",
+      "status": "closed-unmerged",
       "verified_at": "2026-09-24T19:06:30Z",
       "ownership_check": "Unassigned (filipkujawa assigned 2026-09-14, later removed). Reporter clouatre made no claim.",
       "competing_prs": [],
@@ -1235,10 +1250,12 @@
       "career_assessed_at": "2026-09-24T20:38:31+00:00",
       "pr_url": "https://github.com/aaif-goose/goose/pull/12519",
       "pr_raised_at": "2026-09-25T12:25:48+00:00",
-      "outcome": "Replied once to the new stale warning to preserve active approved PR12519. Existing unrelated MCP conformance sse-retry failure and maintainer-only rerun remain unchanged; no source changes or duplicate rerun request.",
-      "last_maintained": "2026-10-25T10:15:35.834911+00:00",
+      "outcome": "December 3: verified Goose #12519 auto-closed for inactivity on November27. No reopen/re-raise or GitHub state change. Maintainer says the ZAI provider ignores budget_tokens; the newer effort-based direction supersedes this approach.",
+      "last_maintained": "2026-12-03T07:24:29.423334+00:00",
       "head": "7b91011ff04cce74163660c61da2a1173602ec2c",
-      "validation": " Oct25: Posted reply and exact body/author readback verified. No source changes."
+      "validation": " Oct25: Posted reply and exact body/author readback verified. No source changes.",
+      "pr_state": "closed",
+      "closed_at": "2026-11-27T00:26:46Z"
     },
     {
       "company": "Block/Goose",
@@ -1551,7 +1568,9 @@
       "career_assessed_at": "2026-09-24T20:38:31+00:00",
       "pr_url": "https://github.com/microsoft/onnxruntime/pull/32846",
       "pr_raised_at": "2026-09-27T09:07:56+00:00",
-      "outcome": "Merged natively on 2026-09-30T14:27:13Z; live GitHub merge state and merge commit verified in the 2026-10-03 daily refresh. Merge commit: 2cdcde06613e28eb06376f2f2000010f3814fcfd."
+      "outcome": "Merged natively on 2026-09-30T14:27:13Z; live GitHub merge state and merge commit verified in the 2026-10-03 daily refresh. Merge commit: 2cdcde06613e28eb06376f2f2000010f3814fcfd.",
+      "last_verification_attempt": "2026-12-03T07:24:29.423334+00:00",
+      "verification_note": "December 3: authenticated repository and PR lookups return404. Preserve the previously verified native merge and resolving commit; current access is unavailable, not evidence of a PR state change."
     },
     {
       "company": "NVIDIA",
@@ -1629,9 +1648,13 @@
       "career_signal": "high",
       "career_signal_rationale": "Multilingual TTS data-processing correctness: phoneme-dict entries above U+00FF silently dropped, excluding 51/93 declared Vietnamese graphemes; unicode-boundary fix with clear international impact.",
       "career_assessed_at": "2026-09-24T20:38:31+00:00",
-      "outcome": "PR #16296 open at independently approved DCO-signed commit cfcdfec; legacy German generated vocabulary is byte-for-byte stable, version 2 opts into extended Latin, 93 relevant tests pass.",
+      "outcome": "December 3: integrated upstream 4b4930a5ca64 in verified head d87f1b029ee9c07c769955f6ff7d28cd5aeccdc6. Sixteen cases fail on exact upstream; all 46 affected CPU tests, changed-file hooks and whitespace pass; existing DCO trailers verified. Intended fork/branch/head is OPEN and MERGEABLE. Hosted workflows require maintainer authorization; no bypass or duplicate nudge.",
       "pr_url": "https://github.com/NVIDIA-NeMo/Speech/pull/16296",
-      "pr_raised_at": "2026-09-25T08:37:11+00:00"
+      "pr_raised_at": "2026-09-25T08:37:11+00:00",
+      "pr_state": "open",
+      "head": "d87f1b029ee9c07c769955f6ff7d28cd5aeccdc6",
+      "last_maintained": "2026-12-03T07:24:29.423334+00:00",
+      "validation": "Sixteen cases fail on exact upstream; all 46 affected CPU tests, changed-file hooks and whitespace pass; existing DCO trailers verified."
     },
     {
       "company": "NVIDIA",
@@ -1858,10 +1881,11 @@
       "platform_plan": "Pure Python, fully CPU-testable on macOS ARM64: pytest tests/agent/test_summarize_tool_result_type_safety.py tests/agent/test_context_compressor.py -x. Reproduce in a unit test: call _summarize_tool_result('mcp__docs__fetch', '{\"uri\": \"...\"}', '<40KB payload>') at HEAD and assert the returned summary contains none of the payload (current behavior), then assert the fixed behavior preserves a bounded excerpt.",
       "pr_url": "https://github.com/NousResearch/hermes-agent/pull/125141",
       "pr_raised_at": "2026-09-27T11:26:58+00:00",
-      "outcome": "Merged main ef75bc708867 into 617eef363c. Preserved upstream handoff progress floor and prepared-compaction behavior alongside bounded MCP summaries, terminal-marker validation and skill-rule stripping. Pushed head verified MERGEABLE; CI, Nix and Docker await maintainer approval.",
-      "last_maintained": "2026-10-29T06:42:39.897877+00:00",
-      "head": "617eef363cd8a6018ec144225d556930d1c6010b",
-      "validation": " Oct25: 337 tests passed across seven focused compression suites; new regression failed without rule stripping and passed with it. All 12 canonical scripts/check checks passed on the exact committed tree. Independent review approved. Oct26: 393 focused tests passed across ten compression/prepared-compaction/tail-cut suites; all 13 canonical scripts/check checks pass on the exact committed tree; independent integration review approved. Oct29: 399 tests passed in 12 files using canonical isolated runner; all 13 scripts/check checks pass on exact committed tree against ef75bc708867; independent integration review approved."
+      "outcome": "December 3: integrated upstream fe1a9214e75b in verified head a4f2589dbffc69bc334775dafa2ed16faebf138a. Two MCP cases fail on exact upstream; all 324 affected tests and all 23 canonical checks pass. Intended fork/branch/head is OPEN and MERGEABLE. Hosted workflows require maintainer authorization; no bypass or duplicate nudge.",
+      "last_maintained": "2026-12-03T07:24:29.423334+00:00",
+      "head": "a4f2589dbffc69bc334775dafa2ed16faebf138a",
+      "validation": "Two MCP cases fail on exact upstream; all 324 affected tests and all 23 canonical checks pass.",
+      "pr_state": "open"
     },
     {
       "company": "Microsoft AI / DeepSpeed (LF)",
@@ -1882,7 +1906,10 @@
       "platform_plan": "Mac ARM64 / Linux CPU: DS_ACCELERATOR=cpu, single rank gloo. deepspeed.initialize(model=tiny 2-layer MLP, config={'train_micro_batch_size_per_gpu':1, 'bf16':{'enabled':true}, 'zero_optimization':{'stage':0}, optimizer adamw}) -> engine.save_checkpoint('/tmp/ck') writes bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt; python deepspeed/utils/zero_to_fp32.py /tmp/ck /tmp/out reproduces the ValueError on HEAD. After fix, assert returned fp32 state_dict allclose to the model's fp32 master weights. Fully CPU.",
       "pr_url": "https://github.com/deepspeedai/DeepSpeed/pull/8681",
       "pr_raised_at": "2026-09-27T11:41:41+00:00",
-      "outcome": "PR #8681 open ready at independently approved DCO-signed commit 5a2b322; the parser recognizes the existing BF16 stage-0 signature and reuses ZeRO-1 reconstruction while preserving explicit ZeRO precedence and foreign-layout errors. The base regression fails with the reported ValueError, the two-shard CPU conversion recovers exact FP32 tensors, 5 adjacent tests pass/1 distributed test skips, and all changed-file pre-commit checks pass."
+      "outcome": "PR #8681 open ready at independently approved DCO-signed commit 5a2b322; the parser recognizes the existing BF16 stage-0 signature and reuses ZeRO-1 reconstruction while preserving explicit ZeRO precedence and foreign-layout errors. The base regression fails with the reported ValueError, the two-shard CPU conversion recovers exact FP32 tensors, 5 adjacent tests pass/1 distributed test skips, and all changed-file pre-commit checks pass.",
+      "maintenance_status": "awaiting-human-review",
+      "last_maintained": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance": "December 3: current-upstream conflict resolved locally; behavioral base regression fails, 16 checkpoint tests pass/7 hardware-dependent skips and changed-file hooks pass. Publication is held by current upstream AGENTS.md: the submitting human must review every changed line and run relevant tests before DCO signoff. Exact patch, PR body, checklist and guarded test command are prepared. No new DeepSpeed commit or push."
     },
     {
       "company": "Microsoft AI / DeepSpeed (LF)",
@@ -1977,18 +2004,19 @@
       "career_signal_rationale": "Numerical correctness of a distance-metric kernel in the canonical similarity-search library, with a user-visible failure mode (unbounded hang) traced through NaN propagation into graph-search termination conditions; the fix re-enables a disabled upstream correctness test against scipy — defensible, quantitative ML-infrastructure work.",
       "career_assessed_at": "2026-09-24T22:00:00Z",
       "difficulty": "medium",
-      "status": "pr-open",
+      "status": "landed",
       "verified_at": "2026-09-24T21:58:32Z",
       "ownership_check": "Fresh publish check 2026-09-27T13:51:28Z: issue open and unassigned; exact-issue, Jensen-Shannon, HNSW, and timeline searches found no active or linked competing implementation.",
       "competing_prs": [],
       "platform_plan": "CPU-only. Same source build as #3495. Repro (must run under `timeout 60`): issue's script — IndexHNSWFlat(2, 10, faiss.METRIC_JensenShannon), add randint(0,10) data -> hangs before fix, completes after. Correctness: compare faiss.pairwise_distances(xq, yb, METRIC_JensenShannon) against scipy.spatial.distance.jensenshannon(x,y)**2 on vectors containing zeros (L1-normalized rows with sparse zeros). Regression: `pytest tests/test_extra_distances.py -x`.",
       "pr_url": "https://github.com/facebookresearch/faiss/pull/5676",
       "pr_raised_at": "2026-09-27T13:52:04+00:00",
-      "outcome": "Maintainer merged main into Faiss #5676 at 4fb4c7b9ca3e2729774fe5929705d5656acdc4b9 and imported the still-open PR into Meta. Internal tests/linter, CLA and import checks pass. Windows wheel setup fails in unchanged base OpenBLAS PowerShell code before compiling the feature; one evidence-backed reply posted. Await maintainer CI/import completion; not counted as landed. No author source change, push or rerun.",
-      "last_maintained": "2026-11-15T06:40:31.409684+00:00",
+      "outcome": "December 3: Faiss #5676 is CLOSED/imported and landed. Explicit meta-codesync merge comment and resolving upstream commit f9a654e5a8f9c641822a482f59911bbc697697ae verified live.",
+      "last_maintained": "2026-12-03T07:24:29.423334+00:00",
       "head": "4fb4c7b9ca3e2729774fe5929705d5656acdc4b9",
       "validation": " Oct28: Fresh generic CPU source build; 51 distance/graph tests pass; both feature regressions fail against unchanged upstream implementation; scoped Ruff, clang-format 21 and whitespace checks pass; independent maintenance review approved. November 15: Maintainer head 4fb4c7b9ca3e is imported and still open. Internal builds/tests, linter, CLA and import checks pass. The Windows wheel job fails in OpenBLAS before_all setup, before Faiss compilation; install-openblas.ps1 is byte-identical to base ebab8f784c1d. No new local tests/builds or speculative rerun; maintainer CI/import action remains.",
-      "pr_state": "open"
+      "pr_state": "closed",
+      "landed_commit": "f9a654e5a8f9c641822a482f59911bbc697697ae"
     },
     {
       "company": "Meta",
@@ -2303,11 +2331,17 @@
       "career_signal_rationale": "Measured-performance fix on the metric-logging hot path of the canonical PyTorch training framework: requires understanding TensorBoard's EventFileWriter async-queue design, each logger's own flush policy (CSVLogger flush_logs_every_n_steps vs TB flush_secs), and choosing the correct layer (call-site vs logger) so durability points (checkpoint/teardown/should_stop) still flush — a defensible systems-perf story, not a cosmetic tweak.",
       "career_assessed_at": "2026-09-25T05:12:16Z",
       "difficulty": "medium",
-      "status": "vetted",
+      "status": "pr-open",
       "verified_at": "2026-09-25T05:12:16Z",
       "ownership_check": "Reporter leoleoasd diagnosed but never claimed; no other participants since 2025-01-17.",
       "competing_prs": [],
-      "platform_plan": "Pure Python, macOS ARM64/Linux CPU: pip install -e '.[extra]' + tensorboard + pytest. Repro/benchmark: BoringModel, Trainer(max_steps=200, log_every_n_steps=1, logger=TensorBoardLogger(tmpdir, max_queue=1000, flush_secs=60)); patch fabric TensorBoardLogger.save with a counting mock -> assert called ~once per step at HEAD; time 200 steps against an fsspec MemoryFileSystem/slowed LocalFileSystem shim to show the stat+flush overhead. Regression test: mock experiment.flush and fs.isfile, run 50 steps, assert flush count is bounded by the logger's own policy (0 or boundary-only), and assert flush IS still called on trainer teardown/checkpoint. Targeted runs: pytest tests/tests_pytorch/loggers/test_tensorboard.py tests/tests_pytorch/trainer/logging_/ -x."
+      "platform_plan": "Pure Python, macOS ARM64/Linux CPU: pip install -e '.[extra]' + tensorboard + pytest. Repro/benchmark: BoringModel, Trainer(max_steps=200, log_every_n_steps=1, logger=TensorBoardLogger(tmpdir, max_queue=1000, flush_secs=60)); patch fabric TensorBoardLogger.save with a counting mock -> assert called ~once per step at HEAD; time 200 steps against an fsspec MemoryFileSystem/slowed LocalFileSystem shim to show the stat+flush overhead. Regression test: mock experiment.flush and fs.isfile, run 50 steps, assert flush count is bounded by the logger's own policy (0 or boundary-only), and assert flush IS still called on trainer teardown/checkpoint. Targeted runs: pytest tests/tests_pytorch/loggers/test_tensorboard.py tests/tests_pytorch/trainer/logging_/ -x.",
+      "pr_state": "open",
+      "pr_url": "https://github.com/Lightning-AI/pytorch-lightning/pull/21976",
+      "head": "51685a9e8a8b97aebd9f30fd159a192bce73c6f5",
+      "last_maintained": "2026-12-03T07:24:29.423334+00:00",
+      "outcome": "December 3: integrated upstream 45d4dcc62346 in verified head 51685a9e8a8b97aebd9f30fd159a192bce73c6f5. All three logger regressions fail on exact upstream and pass here; changed-file pre-commit/whitespace pass. Intended fork/branch/head is OPEN and MERGEABLE. Hosted workflows require maintainer authorization; no bypass or duplicate nudge.",
+      "validation": "All three logger regressions fail on exact upstream and pass here; changed-file pre-commit/whitespace pass."
     },
     {
       "company": "Lightning AI",
@@ -4642,6 +4676,77 @@
       "ts": "2026-11-16T07:05:04.352521+00:00",
       "repo": "aws-powertools/powertools-lambda-python",
       "text": "Powertools #8243: maintainer plans review this week for release 3.42.0 and expects a future request to rebase on develop. PR already targets develop, is mergeable, and retains head 1d1635651bd457e96254bfacddec083b67066a40. No current rebase request or author defect; await maintainer review. Evidence: https://github.com/aws-powertools/powertools-lambda-python/issues/7596#issuecomment-6896784644"
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "rohan-patnaik/rohan-patnaik.github.io",
+      "text": "December 3: integrated upstream 8ecc8fa1dbe0 in verified head 699d22783c4ed143b8ba33f295760e41363be6ca. One-page regenerated PDF compared visually and by text/links against current main; domain substitutions and whitespace verified. Intended fork/branch/head is OPEN and MERGEABLE. Original DNS condition preserved; no DNS, deployment or GitHub PR-state change.",
+      "pr": "https://github.com/rohan-patnaik/rohan-patnaik.github.io/pull/26"
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "Lightning-AI/pytorch-lightning",
+      "text": "December 3: integrated upstream 45d4dcc62346 in verified head 51685a9e8a8b97aebd9f30fd159a192bce73c6f5. All three logger regressions fail on exact upstream and pass here; changed-file pre-commit/whitespace pass. Intended fork/branch/head is OPEN and MERGEABLE. Hosted workflows require maintainer authorization; no bypass or duplicate nudge.",
+      "pr": "https://github.com/Lightning-AI/pytorch-lightning/pull/21976"
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "microsoft/markitdown",
+      "text": "December 3: integrated upstream 06dd724d5ea9 in verified head 6bffd0ad8e2fd11f67979833eed563025031752c. Field-text regression fails on exact upstream; all 111 DOCX tests, changed-file Black and whitespace pass; no upstream test assertion removed. Intended fork/branch/head is OPEN and MERGEABLE. Hosted workflows require maintainer authorization; no bypass or duplicate nudge.",
+      "pr": "https://github.com/microsoft/markitdown/pull/2553"
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "NousResearch/hermes-agent",
+      "text": "December 3: integrated upstream fe1a9214e75b in verified head a4f2589dbffc69bc334775dafa2ed16faebf138a. Two MCP cases fail on exact upstream; all 324 affected tests and all 23 canonical checks pass. Intended fork/branch/head is OPEN and MERGEABLE. Hosted workflows require maintainer authorization; no bypass or duplicate nudge.",
+      "pr": "https://github.com/NousResearch/hermes-agent/pull/125141"
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "NVIDIA-NeMo/Speech",
+      "text": "December 3: integrated upstream 4b4930a5ca64 in verified head d87f1b029ee9c07c769955f6ff7d28cd5aeccdc6. Sixteen cases fail on exact upstream; all 46 affected CPU tests, changed-file hooks and whitespace pass; existing DCO trailers verified. Intended fork/branch/head is OPEN and MERGEABLE. Hosted workflows require maintainer authorization; no bypass or duplicate nudge.",
+      "pr": "https://github.com/NVIDIA-NeMo/Speech/pull/16296"
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "aaif-goose/goose",
+      "text": "December 3 live readback: Goose #12499 merged on 2026-11-17T21:01:59Z at d8962e321eb00444d0cdfc5c73b242d05a25887c. Maintainer approval verified; no further author action."
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "aaif-goose/goose",
+      "text": "December 3: verified Goose #12519 auto-closed for inactivity on November27. No reopen/re-raise or GitHub state change. Maintainer says the ZAI provider ignores budget_tokens; the newer effort-based direction supersedes this approach."
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "facebookresearch/faiss",
+      "text": "December 3: Faiss #5676 is CLOSED/imported and landed. Explicit meta-codesync merge comment and resolving upstream commit f9a654e5a8f9c641822a482f59911bbc697697ae verified live."
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "EleutherAI/gpt-neox",
+      "text": "December 3: GPT-NeoX #1437 landed through merged maintainer PR1481. Explicit maintainer cherry-pick statement, resolving merge 9890685994278fa1281a488b7245a4353381cab7 and Rohan-authored commit dc3577c6a409e8329c25d4580bd153c1d35ce987 verified."
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "deepspeedai/DeepSpeed",
+      "text": "December 3: current-upstream conflict resolved locally; behavioral base regression fails, 16 checkpoint tests pass/7 hardware-dependent skips and changed-file hooks pass. Publication is held by current upstream AGENTS.md: the submitting human must review every changed line and run relevant tests before DCO signoff. Exact patch, PR body, checklist and guarded test command are prepared. No new DeepSpeed commit or push."
+    },
+    {
+      "ts": "2026-12-03T07:24:29.423334+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261203",
+      "repo": "microsoft/onnxruntime",
+      "text": "Historical verified landing retained; fresh authenticated repository/PR lookup returns404. No state inference or source change."
     }
   ],
   "companies": [

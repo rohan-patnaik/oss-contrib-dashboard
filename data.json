@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T07:45:04.566389+00:00",
+  "generated": "2026-12-13T07:22:54.428043+00:00",
   "campaign": {
     "phase": "RESEARCH COMPLETE/STOPPED — implementation running in the GPT 5.6 Sol thread (Omarchy PC)",
     "note": "Mode change 2026-09-25: this (Fable) thread now ONLY finds and validates eligible issues, appending per-issue minimal-fix guidance to a handoff prompt; PR implementation moves to a separate GPT 5.6 Sol (high reasoning) thread on user signal. Career gate unchanged (High/VH only, plus explicit user exceptions). Counts truthful."
@@ -20,15 +20,15 @@
     "merged": 4,
     "landed_other": 2,
     "active_work": 0,
-    "last_refresh": "2026-12-03T07:45:04.566389+00:00",
+    "last_refresh": "2026-12-13T07:22:54.428043+00:00",
     "excluded_prior_repos": 26,
     "pr_qualified": 49,
     "monitored_open_prs": 53,
     "monitored_drafts": 1,
-    "monitored_recent_landed": 82,
+    "monitored_recent_landed": 83,
     "monitored_recent_closed_unmerged": 4,
     "author_action_items": 0,
-    "monitored_personal_project_landings": 73,
+    "monitored_personal_project_landings": 74,
     "campaign_closed_unmerged": 2,
     "deferred_closed_review_findings": 1,
     "maintenance_excluded_repositories": [
@@ -36,9 +36,10 @@
     ],
     "maintenance_scope_blockers": 1,
     "monitored_external_oss_landings": 9,
-    "historical_verification_gaps": 1,
+    "historical_verification_gaps": 0,
     "maintenance_status": "done",
-    "last_successful_maintenance": "2026-12-03T07:45:04.566389+00:00"
+    "last_successful_maintenance": "2026-12-13T07:22:54.428043+00:00",
+    "maintenance_closed_issue_followups": 1
   },
   "repos": [
     {
@@ -1348,7 +1349,11 @@
       "career_assessed_at": "2026-09-24T20:38:31+00:00",
       "pr_url": "https://github.com/NVIDIA-NeMo/Curator/pull/2445",
       "pr_raised_at": "2026-09-27T10:31:04+00:00",
-      "outcome": "PR #2445 open ready at independently approved signed and DCO-compliant commit b76a51f; post-decomposition validation rejects incompatible backends while preserving legacy custom executors, 4 focused and 13 surrounding tests pass, and DCO is green. NVIDIA runner validation awaits a maintainer."
+      "outcome": "December 13: integrated upstream b0df9b686abe in signed/DCO head 0f35e068a24d9d525b75cbdd1f6ccf352adae712. All 30 CPU pipeline/failed-task-marker tests, changed-file hooks, Ruff lint/format and compilation pass. Original custom-executor and runtime type-hint regressions remain covered; upstream failed-task runtime environments are retained. Hosted exact head is OPEN/MERGEABLE; Greptile and DCO pass. Two previously addressed bot threads resolved after verified push. Test CI needs maintainer authorization; no distributed/GPU suite run.",
+      "pr_state": "open",
+      "head": "0f35e068a24d9d525b75cbdd1f6ccf352adae712",
+      "last_maintained": "2026-12-13T07:22:54.428043+00:00",
+      "validation": "30 CPU pipeline/failed-task-marker tests; changed-file pre-commit/Ruff/format/compile/whitespace pass. GPG/DCO and Greptile pass; no distributed/GPU suite. Hosted test CI requires maintainer authorization."
     },
     {
       "company": "OpenHands",
@@ -1569,8 +1574,8 @@
       "pr_url": "https://github.com/microsoft/onnxruntime/pull/32846",
       "pr_raised_at": "2026-09-27T09:07:56+00:00",
       "outcome": "Merged natively on 2026-09-30T14:27:13Z; live GitHub merge state and merge commit verified in the 2026-10-03 daily refresh. Merge commit: 2cdcde06613e28eb06376f2f2000010f3814fcfd.",
-      "last_verification_attempt": "2026-12-03T07:24:29.423334+00:00",
-      "verification_note": "December 3: authenticated repository and PR lookups return404. Preserve the previously verified native merge and resolving commit; current access is unavailable, not evidence of a PR state change."
+      "last_verification_attempt": "2026-12-13T07:22:54.428043+00:00",
+      "verification_note": "Fresh authenticated PR and resolving commit accessible; existing landing preserved without double count."
     },
     {
       "company": "NVIDIA",
@@ -4770,6 +4775,44 @@
       "maintenance_id": "daily-pr-maintenance-20261203",
       "repo": "maintenance",
       "text": "Sweep finalized after six verified conflict pushes; zero remaining author-side items. 53 open (one draft),82 known landed,4 closed unmerged. One historical ONNX access gap remains. Removed the disposable32.00 GB workspace and generated checkout caches; primary source/evidence preserved."
+    },
+    {
+      "ts": "2026-12-13T07:22:54.428043+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261213",
+      "repo": "NVIDIA-NeMo/Curator",
+      "text": "December 13: integrated upstream b0df9b686abe in signed/DCO head 0f35e068a24d9d525b75cbdd1f6ccf352adae712. All 30 CPU pipeline/failed-task-marker tests, changed-file hooks, Ruff lint/format and compilation pass. Original custom-executor and runtime type-hint regressions remain covered; upstream failed-task runtime environments are retained. Hosted exact head is OPEN/MERGEABLE; Greptile and DCO pass. Two previously addressed bot threads resolved after verified push. Test CI needs maintainer authorization; no distributed/GPU suite run.",
+      "pr": "https://github.com/NVIDIA-NeMo/Curator/pull/2445"
+    },
+    {
+      "ts": "2026-12-13T07:22:54.428043+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261213",
+      "repo": "gke-labs/kubectl-ai",
+      "text": "December 13: integrated upstream 062cd064914b in signed/DCO head b02a11bfbfc2781b3779bf6d38c33d7e83aa5216. Upstream URL/query redaction and request-body restoration are preserved alongside broader request/response header protection. Header regression fails on exact upstream and passes here; journal/race tests, vet, formatting and feature whitespace pass. Full module:88 passing case results; one model-priority case fails identically on candidate and exact upstream. Hosted exact head is OPEN/MERGEABLE; Google CLA passes, test workflows await maintainer authorization.",
+      "pr": "https://github.com/gke-labs/kubectl-ai/pull/669"
+    },
+    {
+      "ts": "2026-12-13T07:22:54.428043+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261213",
+      "repo": "rohan-patnaik/roomie",
+      "text": "New native personal-project landing: PR1 merged2026-12-12 at ca7d69a2ac2cabe30c2dd741a3569e0952fe17b2. Current-head checks pass; read-only verification."
+    },
+    {
+      "ts": "2026-12-13T07:22:54.428043+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261213",
+      "repo": "microsoft/onnxruntime",
+      "text": "Fresh authenticated PR and resolving commit accessible; existing landing preserved without double count."
+    },
+    {
+      "ts": "2026-12-13T07:22:54.428043+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261213",
+      "repo": "omacom/omarchy-plugin-marketplace",
+      "text": "Orbit Verify12539 closed after an unmet template-heading correction. Maintainer requires original Verify headings; release context belongs in a comment. No reopen or new release request in maintenance; continuation needs a separate user decision."
+    },
+    {
+      "ts": "2026-12-13T07:22:54.428043+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261213",
+      "repo": "maintenance",
+      "text": "Authenticated sweep:53 open(1draft),83 landed(74personal/9external),4 closed unmerged;0 author-side PR defects. Production-stack four held workflows became zero-job failures; maintainer authorization needed. Both exclusions preserved;32.00 GB disposable workspace removed."
     }
   ],
   "companies": [

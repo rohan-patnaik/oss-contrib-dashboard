@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T07:22:54.428043+00:00",
+  "generated": "2026-12-15T06:54:50.666965+00:00",
   "campaign": {
     "phase": "RESEARCH COMPLETE/STOPPED — implementation running in the GPT 5.6 Sol thread (Omarchy PC)",
     "note": "Mode change 2026-09-25: this (Fable) thread now ONLY finds and validates eligible issues, appending per-issue minimal-fix guidance to a handoff prompt; PR implementation moves to a separate GPT 5.6 Sol (high reasoning) thread on user signal. Career gate unchanged (High/VH only, plus explicit user exceptions). Counts truthful."
@@ -20,14 +20,14 @@
     "merged": 4,
     "landed_other": 2,
     "active_work": 0,
-    "last_refresh": "2026-12-13T07:22:54.428043+00:00",
+    "last_refresh": "2026-12-15T06:54:50.666965+00:00",
     "excluded_prior_repos": 26,
     "pr_qualified": 49,
     "monitored_open_prs": 53,
     "monitored_drafts": 1,
     "monitored_recent_landed": 83,
     "monitored_recent_closed_unmerged": 4,
-    "author_action_items": 0,
+    "author_action_items": 1,
     "monitored_personal_project_landings": 74,
     "campaign_closed_unmerged": 2,
     "deferred_closed_review_findings": 1,
@@ -37,9 +37,10 @@
     "maintenance_scope_blockers": 1,
     "monitored_external_oss_landings": 9,
     "historical_verification_gaps": 0,
-    "maintenance_status": "done",
+    "maintenance_status": "awaiting-human-review",
     "last_successful_maintenance": "2026-12-13T07:22:54.428043+00:00",
-    "maintenance_closed_issue_followups": 1
+    "maintenance_closed_issue_followups": 1,
+    "human_review_blockers": 1
   },
   "repos": [
     {
@@ -4813,6 +4814,20 @@
       "maintenance_id": "daily-pr-maintenance-20261213",
       "repo": "maintenance",
       "text": "Authenticated sweep:53 open(1draft),83 landed(74personal/9external),4 closed unmerged;0 author-side PR defects. Production-stack four held workflows became zero-job failures; maintainer authorization needed. Both exclusions preserved;32.00 GB disposable workspace removed."
+    },
+    {
+      "ts": "2026-12-15T06:54:50.666965+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261215",
+      "repo": "boto/botocore",
+      "pr": "https://github.com/boto/botocore/pull/3711",
+      "text": "New current-develop test conflict resolved and validated locally; maintenance update remains unpublished; the public PR head is a30c0f135c pending the submitting human’s exact patch/PR-text review required by current contribution rules. Candidate remains two files/37 added lines. Installed-wheel credentials suite340 passed,26 expected skips and4 subtests; provider suite7 passed; unchanged-upstream regression fails; stock changed-file hooks/static checks pass."
+    },
+    {
+      "ts": "2026-12-15T06:54:50.666965+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261215",
+      "repo": "NousResearch/hermes-agent",
+      "pr": "https://github.com/NousResearch/hermes-agent/pull/125116",
+      "text": "Four previously authorization-held workflows now report failure, each with zero jobs. Maintainer workflow/authorization action remains necessary; no executed author-code failure or justified flaky rerun."
     }
   ],
   "companies": [

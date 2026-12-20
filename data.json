@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T06:32:27.553848+00:00",
+  "generated": "2026-12-20T06:34:36.156512+00:00",
   "campaign": {
     "phase": "RESEARCH COMPLETE/STOPPED — implementation running in the GPT 5.6 Sol thread (Omarchy PC)",
     "note": "Mode change 2026-09-25: this (Fable) thread now ONLY finds and validates eligible issues, appending per-issue minimal-fix guidance to a handoff prompt; PR implementation moves to a separate GPT 5.6 Sol (high reasoning) thread on user signal. Career gate unchanged (High/VH only, plus explicit user exceptions). Counts truthful."
@@ -20,13 +20,13 @@
     "merged": 4,
     "landed_other": 2,
     "active_work": 0,
-    "last_refresh": "2026-12-17T06:32:27.553848+00:00",
+    "last_refresh": "2026-12-20T06:34:36.156512+00:00",
     "excluded_prior_repos": 26,
     "pr_qualified": 49,
-    "monitored_open_prs": 51,
+    "monitored_open_prs": 50,
     "monitored_drafts": 1,
     "monitored_recent_landed": 83,
-    "monitored_recent_closed_unmerged": 6,
+    "monitored_recent_closed_unmerged": 7,
     "author_action_items": 0,
     "monitored_personal_project_landings": 74,
     "campaign_closed_unmerged": 2,
@@ -38,7 +38,7 @@
     "monitored_external_oss_landings": 9,
     "historical_verification_gaps": 0,
     "maintenance_status": "done",
-    "last_successful_maintenance": "2026-12-17T06:32:27.553848+00:00",
+    "last_successful_maintenance": "2026-12-20T06:34:36.156512+00:00",
     "maintenance_closed_issue_followups": 1,
     "human_review_blockers": 0
   },
@@ -4849,6 +4849,13 @@
       "repo": "mlflow/mlflow",
       "pr": "https://github.com/mlflow/mlflow/pull/26214",
       "text": "Repository inactivity bot closed this PR without merging on December16. Authored source and prior validation retained. No reopen or nudge performed; resumption requires a separate explicit request."
+    },
+    {
+      "ts": "2026-12-20T06:34:36.156512+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261220",
+      "repo": "python/cpython",
+      "pr": "https://github.com/python/cpython/pull/159046",
+      "text": "CPython maintainers closed #159046 without merging on December 19. They favored keeping the reference concise. See https://github.com/python/cpython/issues/159034#issuecomment-7862549902"
     }
   ],
   "companies": [

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T06:32:08.597520+00:00",
+  "generated": "2026-12-26T06:51:06.581606+00:00",
   "campaign": {
     "phase": "RESEARCH COMPLETE/STOPPED — implementation running in the GPT 5.6 Sol thread (Omarchy PC)",
     "note": "Mode change 2026-09-25: this (Fable) thread now ONLY finds and validates eligible issues, appending per-issue minimal-fix guidance to a handoff prompt; PR implementation moves to a separate GPT 5.6 Sol (high reasoning) thread on user signal. Career gate unchanged (High/VH only, plus explicit user exceptions). Counts truthful."
@@ -20,15 +20,15 @@
     "merged": 4,
     "landed_other": 2,
     "active_work": 0,
-    "last_refresh": "2026-12-22T06:32:08.597520+00:00",
+    "last_refresh": "2026-12-26T06:51:06.581606+00:00",
     "excluded_prior_repos": 26,
     "pr_qualified": 49,
-    "monitored_open_prs": 50,
+    "monitored_open_prs": 56,
     "monitored_drafts": 1,
-    "monitored_recent_landed": 83,
+    "monitored_recent_landed": 84,
     "monitored_recent_closed_unmerged": 7,
     "author_action_items": 0,
-    "monitored_personal_project_landings": 74,
+    "monitored_personal_project_landings": 75,
     "campaign_closed_unmerged": 2,
     "deferred_closed_review_findings": 1,
     "maintenance_excluded_repositories": [
@@ -38,7 +38,7 @@
     "monitored_external_oss_landings": 9,
     "historical_verification_gaps": 0,
     "maintenance_status": "done",
-    "last_successful_maintenance": "2026-12-22T06:32:08.597520+00:00",
+    "last_successful_maintenance": "2026-12-26T06:51:06.581606+00:00",
     "maintenance_closed_issue_followups": 1,
     "human_review_blockers": 0
   },
@@ -4856,6 +4856,27 @@
       "repo": "python/cpython",
       "pr": "https://github.com/python/cpython/pull/159046",
       "text": "CPython maintainers closed #159046 without merging on December 19. They favored keeping the reference concise. See https://github.com/python/cpython/issues/159034#issuecomment-7862549902"
+    },
+    {
+      "ts": "2026-12-26T06:51:06.581606+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261226",
+      "repo": "Lightning-AI/pytorch-lightning",
+      "pr": "https://github.com/Lightning-AI/pytorch-lightning/pull/21976",
+      "text": "Resolved upstream conflict and verified local tests at 12ad4aeab4. CI awaits maintainer authorization."
+    },
+    {
+      "ts": "2026-12-26T06:51:06.581606+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261226",
+      "repo": "NousResearch/hermes-agent",
+      "pr": "https://github.com/NousResearch/hermes-agent/pull/125141",
+      "text": "Resolved upstream conflict and verified local tests at cc81cc2917. CI awaits maintainer authorization."
+    },
+    {
+      "ts": "2026-12-26T06:51:06.581606+00:00",
+      "maintenance_id": "daily-pr-maintenance-20261226",
+      "repo": "NousResearch/hermes-agent",
+      "pr": "https://github.com/NousResearch/hermes-agent/pull/125116",
+      "text": "Resolved upstream conflict and verified local tests at 93ede264eb. CI awaits maintainer authorization."
     }
   ],
   "companies": [
